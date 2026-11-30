@@ -27,10 +27,9 @@ public class SummaryService {
         String input = text.length() > MAX_INPUT_CHARS ? text.substring(0, MAX_INPUT_CHARS) : text;
         String summary;
         try {
-            // kurzzeitige Fehler (Netzwerk, 429, 5xx) wiederholt Spring AI selbst, siehe spring.ai.retry.*
-            summary = chatClient.prompt().user(input).call().content();
+            // Ausgabe der Zusammenfassung
+            summary = chatClient.prompt().user(input).call().content(); // spring ai bib methoden 
         } catch (RuntimeException e) {
-            // die eigentliche Ursache (z. B. "API key not valid") steckt meist eine Ebene tiefer
             throw new GenAiException("Gemini request failed: " + NestedExceptionUtils.getMostSpecificCause(e).getMessage(), e);
         }
         if (summary == null || summary.isBlank()) {

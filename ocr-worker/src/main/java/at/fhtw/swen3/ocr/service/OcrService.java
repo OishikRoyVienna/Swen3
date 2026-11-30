@@ -54,7 +54,7 @@ public class OcrService {
 
         ocrDocumentRepository.save(document);
 
-        // Nur die Länge loggen, nicht den Text selbst (Dokumente können persönliche Daten enthalten)
+        // Nur die Länge loggen, nicht den Text selbst
         log.info("OCR job for document {} finished: {} characters recognized and indexed in Elasticsearch",
                 message.documentId(), recognizedText.length());
 

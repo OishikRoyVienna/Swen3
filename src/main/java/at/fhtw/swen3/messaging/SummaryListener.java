@@ -27,7 +27,7 @@ public class SummaryListener {
         try {
             documentService.saveSummary(message.documentId(), message.summary());
         } catch (ResourceNotFoundException e) {
-            // Dokument wurde gelöscht, bevor die Zusammenfassung fertig war: kein Fehler, einfach verwerfen
+            // Dokument wurde gelöscht, bevor die Zusammenfassung fertig war. einfach verwerfen
             log.warn("Summary for document {} discarded: {}", message.documentId(), e.getMessage());
         }
     }
